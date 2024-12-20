@@ -1,12 +1,26 @@
-## Prepare a host
+# What happens in the E2E CI at our github repo?
+
+It runs `bin/ci`, which requires setting the following environment variables:
+
+* HETZNER_USER
+* HETZNER_PASSWORD
+* CI_HETZNER_SACRIFICIAL_SERVER_ID
+
+It will create an instance of `Prog::Test::HetznerServer`, which will automatically reimage the Hetzner instance with Id equal to `CI_HETZNER_SACRIFICIAL_SERVER_ID` & then will create instances of `Prog::Test::VmGroup` to run the actual tests.
+
+This is not very good for the development environment, since:
+
+* Each iteration will take about 30 minutes
+* It will try to download github os images, which 3rd party developers don't access to
+
+# Running VmGroup tests directly
+
 Note that E2E tests require `ubuntu-jammy` and `almalinux-9` images to run. So, either use `Prog::Vm::HostNexus.assemble(..., default_boot_images: ["ubuntu-jammy", "almalinux-9], ...)"`, or download them after preparing the host:
 
 ```
 > vmh.download_boot_image("almalinux-9", version: Config.almalinux_9_version)
 > vmh.download_boot_image("ubuntu-jammy", version: Config.ubuntu_jammy_version)
 ```
-
-## Run VmGroup tests
 
 Start the VmGroup tests using:
 
