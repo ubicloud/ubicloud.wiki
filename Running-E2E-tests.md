@@ -54,4 +54,8 @@ This needs to be fixed, but in this case redoing everything few times got me uns
 > Strand.where(prog:"Test::VmGroup").destroy
 ```
 
+For the record, the exception was
+```
+NoMethodError: undefined method `netmask' for nil:NilClass
+from /home/hadi/projects/ubicloud/prog/vnet/rekey_nic_tunnel.rb:131:in `subdivide_network'
 ```
