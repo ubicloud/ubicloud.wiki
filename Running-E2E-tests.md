@@ -46,12 +46,13 @@ When I tried, sometimes tests were being stuck, respirate was throwing nil refer
  ["nchs79sf68jp1qv2cc95ekj910", "Vnet::RekeyNicTunnel", "setup_inbound"]]
 ```
 
-This needs to be fixed, but in this case redoing everything few times got me unstuck
+This needs to be fixed properly, but as work-around, redoing everything few times got me unstuck:
 
 ```
 > Vm.all.each { |x| x.incr_destroy }
 > PrivateSubnet.all.each { |x| x.incr_destroy }
 > Strand.where(prog:"Test::VmGroup").destroy
+> st = Prog::Test::VmGroup.assemble(test_reboot: false)
 ```
 
 For the record, the exception was
