@@ -6,3 +6,14 @@ Note that E2E tests require `ubuntu-jammy` and `almalinux-9` images to run. So, 
 > vmh.download_boot_image("ubuntu-jammy", version: Config.ubuntu_jammy_version)
 ```
 
+## Run VmGroup tests
+
+Start the VmGroup tests using:
+
+```
+> st = Prog::Test::VmGroup.assemble(test_reboot: false)
+```
+
+This will create some VMs, and then will run some commands inside them to verify they're functioning as expected, and then will destroy them.
+
+You can monitor its progress using `[st.reload].map { |x| [x.prog, x.label] }`.
