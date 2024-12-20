@@ -17,3 +17,5 @@ Start the VmGroup tests using:
 This will create some VMs, and then will run some commands inside them to verify they're functioning as expected, and then will destroy them.
 
 You can monitor its progress using `[st.reload].map { |x| [x.prog, x.label] }`.
+
+Eventually the strand will pop, so `st.reload` will cause `Sequel::NoExistingObject: Record not found`.
