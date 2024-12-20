@@ -15,7 +15,7 @@ This is not very good for the development environment, since:
 
 # Running VmGroup tests directly
 
-Note that E2E tests require `ubuntu-jammy` and `almalinux-9` images to run. So, either use `Prog::Vm::HostNexus.assemble(..., default_boot_images: ["ubuntu-jammy", "almalinux-9], ...)"`, or download them after preparing the host:
+Note that E2E tests require some images to run. So, either use `Prog::Vm::HostNexus.assemble(..., default_boot_images: ["ubuntu-jammy", "almalinux-9], ...)"`, or download them after preparing the host:
 
 ```
 > vmh.download_boot_image("almalinux-9", version: Config.almalinux_9_version)
@@ -25,7 +25,7 @@ Note that E2E tests require `ubuntu-jammy` and `almalinux-9` images to run. So, 
 Start the VmGroup tests using:
 
 ```
-> st = Prog::Test::VmGroup.assemble(test_reboot: false)
+> st = Prog::Test::VmGroup.assemble(test_reboot: false, boot_images: vmh.boot_images.map { |x| x.name })
 ```
 
 This will create some VMs, and then will run some commands inside them to verify they're functioning as expected, and then will destroy them.
