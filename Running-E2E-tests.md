@@ -24,7 +24,7 @@ This should finish in about 6-7 minutes.
 
 ## Tests being stuck
 
-When I tried, sometimes tests were being stuck, respirate was throwing nil reference exceptions, and a `Vnet::RekeyNicTunnel` prog was stuck in `setup_inbound` state:
+When I tried, sometimes tests were being stuck, respirate was throwing nil reference exceptions, `Test::VmGroup` was stuck in `wait_vms` state, and `Vnet::RekeyNicTunnel` prog was stuck in `setup_inbound` state:
 
 ```
 > Strand.all.map { |x| [x.ubid, x.prog, x.label] }
