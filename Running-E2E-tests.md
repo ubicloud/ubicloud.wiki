@@ -37,3 +37,24 @@ Eventually the strand will pop, so `st.reload` will cause `Sequel::NoExistingObj
 This should finish in about 6-7 minutes.
 
 # Running Vm tests directly
+
+Create a VM which is sshable:
+
+```
+vm_st = Prog::Vm::Nexus.assemble_with_sshable(
+      "ubi", Project.first.id,
+      boot_image: "ubuntu-jammy",
+      enable_ip4: true
+    )
+```
+
+After it's provisioned, start the test:
+
+```
+st = Strand.create_with_id(
+  prog: "Test::Vm",
+  label: "start",
+  stack: [{subject_id: vm_st.id}])
+```
+
+Then it will go through stages & execute some commands inside the Vm & verify the results. It will eventually pop.
